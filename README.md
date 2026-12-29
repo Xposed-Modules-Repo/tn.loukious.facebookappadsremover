@@ -2,13 +2,13 @@
 
 An Xposed module that removes ads and unwanted content from the Facebook Android app, with media downloads, playback controls and account tools.
 
-Current version: **1.28** (`versionCode 29`).
+Current version: **1.29** (`versionCode 30`).
 
 ## Requirements
 
 - Android **8.1 or newer**.
 - A compatible Xposed framework supporting the modern libxposed API **101 or newer** (rooted LSPosed / Vector, or rootless JingMatrix LSPatch in Manager or Embedded mode). Development testing uses Vector with API 102.
-- The main Facebook app, **`com.facebook.katana`** (or a renamed/cloned Facebook package). Facebook Lite and Messenger are not supported.
+- The main Facebook app, **`com.facebook.katana`** (or a renamed/cloned Facebook package). Facebook Lite and the separate Messenger app are not supported.
 
 Development and device testing have covered Facebook **576.0.0.42.73**, **580.0.0.51.74**, **587.0.0.39.55**, **588.x / 589.x** and **591.1.0.61.56**. Facebook 571 and earlier are unsupported. Facebook updates can change individual features; compatibility with arbitrary versions is not guaranteed.
 
@@ -26,17 +26,21 @@ Feature switches stay disabled until the settings app connects to the framework.
 - **Ads:** block sponsored News Feed posts, Story and Reels ads, Marketplace promotions and Instant Games ads. Extra feed protection also covers supported cached-feed paths. Supported rewarded games can still grant rewards after an ad is skipped.
 - **Feed filters:** hide Threads posts, Reels, suggestions, People You May Know, Stories blocks and detected Facebook-labeled AI content. Filter posts by keywords (including shared posts and Facebook's automatic photo OCR/alt-text descriptions), block automatic & Back-button feed refreshes, and optionally have Back on the News Feed leave Facebook immediately without scrolling up.
 - **Stories:** watch without marking stories as seen, or hide the Stories tray.
-- **Appearance:** force dark mode, use true-black AMOLED backgrounds, and optionally replace Facebook's blue accents with your wallpaper's Material You colors on Android 12 or newer. AMOLED mode requires Facebook's dark theme or Force dark mode. **Turn off HDR** requests normal-brightness photo and video output where Android supports it; actual HDR suppression still needs verification on an HDR-capable phone.
-- **Privacy:** allow screenshots and recording, and block Facebook's capture detection.
+- **Appearance:** force dark mode, use true-black AMOLED backgrounds, and optionally use your wallpaper's Material You colors on Android 12 or newer: for buttons, links, switches and the selected tab, and as a tint for dark pages, cards and grey buttons. AMOLED mode requires Facebook's dark theme or Force dark mode. **Turn off HDR** requests normal-brightness photo and video output where Android supports it; actual HDR suppression still needs verification on an HDR-capable phone.
+- **Privacy:** allow screenshots and recording, block Facebook's capture detection, hide your active status, and block Facebook's data collection.
 - **Navigation:** hide Reels, Marketplace or Gaming tabs while keeping their destinations accessible elsewhere.
 - **Menu:** hide Facebook side-menu entries individually or by section, hide Your shortcuts, and optionally show all entries without the See more button. Includes controls for Settings & privacy, Help & support and Other Meta products, with support for both list and tile-grid menus.
-- **Links:** use an external browser and optionally remove Facebook redirect tracking. Facebook pages and login flows stay in the app.
+- **Links:** use an external browser optionally remove Facebook redirect tracking, and clean links you copy, including `facebook.com/share/…` links. Facebook pages and login flows stay in the app.
 - **Media:** download the active Reel or Story, choose media quality, use a browser or the built-in downloader, and optionally trigger downloads from copied Facebook links. Optionally enable **Show repost buttons** (off by default) to repost active Reels and Stories to a Facebook Page you manage.
 - **Video:** resume playback position, keep the current video playing in the background, and set a default **Video speed** (`1.25×`–`3×`) for every new video while preserving manual speed changes.
+- **Chats inside Facebook:** open chats in Facebook even when the Messenger app is installed. For those chats, optionally hide typing, "seen" in encrypted chats and Instants views, send original photos and videos, record better voice messages, save voice messages, and reopen view-once photos and videos while Facebook still has them.
+- **Uploads:** upload original photos and videos without shrinking or converting them.
+- **Internal menu:** open the settings that Facebook's own developers use.
+- **Patched Facebook (without root):** show a re-signed Facebook its original signature, and prepare an APK that installs beside Messenger and Instagram.
 - **Account:** export and restore Facebook login-session files (including Android 8.1 / 9).
 - **Module:** show or hide the launcher icon without disabling the module.
 
-Ad blocking, external browsing, browser downloads and contextual download buttons default **ON**. Other optional switches default **OFF**.
+Ad blocking, external browsing, browser downloads, contextual download buttons and the signature bypass default **ON**. Other optional switches default **OFF**.
 
 Ad-family settings are independent, but methods shared by Stories and Reels may require both ad switches to be enabled. Feed-filter coverage depends on the hooks available in your Facebook version; hiding many suggestions can slow feed loading.
 
